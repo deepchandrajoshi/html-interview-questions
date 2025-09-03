@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML – 50+ FAQ (Detailed)</title>
+    <style>
+      :root {
+        --bg: #f7f7fb;
+        --fg: #222;
+        --card: #fff;
+        --muted: #666;
+        --primary: #2b6cb0;
+        --border: #e5e7eb;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--fg);
+        font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+      header {
+        max-width: 1100px;
+        margin: 0 auto 16px auto;
+      }
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: clamp(26px, 4vw, 40px);
+        color: #111;
+        background-color: rgb(223, 223, 49);
+        text-align: center;
+        border-radius: 20px;
+      }
+      .sub {
+        color: var(--muted);
+      }
+      .toc,
+      .section {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .toc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+      }
+      .toc a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      .toc a:hover {
+        text-decoration: underline;
+      }
+      .grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        margin-top: 8px;
+      }
+      details {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 16px;
+      }
+      details + details {
+        margin-top: 10px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--primary);
+        outline: none;
+      }
+      code {
+        font-family: var(--mono);
+        background: #f0f1f5;
+        padding: 2px 5px;
+        border-radius: 6px;
+      }
+      pre {
+        background: #0d1117;
+        color: #e6edf3;
+        padding: 14px;
+        border-radius: 12px;
+        overflow: auto;
+        font-family: var(--mono);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      kbd {
+        font-family: var(--mono);
+        background: #f0f1f5;
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        color: #555;
+        background: #eef2ff;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid #e0e7ff;
+        margin-left: 6px;
+      }
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .hr {
+        height: 1px;
+        background: var(--border);
+        margin: 22px 0;
+      }
+      .top {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        background: #111;
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 999px;
+        text-decoration: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0d10;
+          --fg: #e6e6e6;
+          --card: #12151a;
+          --muted: #9aa3b2;
+          --primary: #8ab4ff;
+          --border: #1d232f;
+        }
+        .toc a {
+          color: #9ec1ff;
+        }
+        .top {
+          background: #2b2f36;
+        }
+        pre {
+          background: #0a0d12;
+        }
+        code {
+          background: #151922;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>HTML – Big FAQ (50+ Questions & Answers)</h1>
+      <p class="sub">Copy-paste friendly, collapsible answers, with examples and code snippets. Use <kbd>!</kbd> + <kbd>Tab</kbd> in VS Code for Emmet boilerplate.</p>
+    </header>
+
+    <section class="toc">
+      <strong>Jump to section:</strong>
+      <div class="grid">
+        <a href="#basics">Basics</a>
+        <a href="#text-formatting">Text & Formatting</a>
+        <a href="#links">Links</a>
+        <a href="#lists">Lists</a>
+        <a href="#tables">Tables</a>
+        <a href="#forms">Forms</a>
+        <a href="#media">Multimedia</a>
+        <a href="#iframe">Iframe & Marquee</a>
+        <a href="#semantic">Semantic & Layout</a>
+        <a href="#graphics">Canvas & SVG</a>
+        <a href="#misc">Entities, URL Encoding & More</a>
+        <a href="#best">Best Practices</a>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- BASICS -->
+    <section id="basics" class="section">
+      <h2>Basics</h2>
+
+      <details open>
+        <summary>1) What is HTML? <span class="tag">Basics</span></summary>
+        <p>HTML (HyperText Markup Language) is the standard markup language used to structure content on the web (text, images, links, forms, etc.).</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello HTML&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>2) What are tags? <span class="tag">Basics</span></summary>
+        <p>Tags are the building blocks of HTML. A typical element has an opening tag, content, and a closing tag. Some tags are <em>empty</em> (self-closing in XHTML) like <code>&lt;br&gt;</code> or <code>&lt;hr&gt;</code>.</p>
+        <pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;
+&lt;br&gt; &lt;!-- empty element --&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>3) Difference between an element and a tag? <span class="tag">Basics</span></summary>
+        <p>A <strong>tag</strong> is just the markup text (e.g., <code>&lt;h1&gt;</code>), while an <strong>element</strong> includes the opening tag, content, and the closing tag (e.g., <code>&lt;h1&gt;Heading 1&lt;/h1&gt;</code>).</p>
+      </details>
+
+      <details>
+        <summary>4) What does <code>&lt;!DOCTYPE html&gt;</code> do? Is it a tag? <span class="tag">Basics</span></summary>
+        <p>It is a declaration (not an HTML tag) that tells the browser to use HTML5 parsing rules.</p>
+      </details>
+
+      <details>
+        <summary>5) VS Code Emmet shortcut for HTML5 boilerplate? <span class="tag">Productivity</span></summary>
+        <p>Type <kbd>!</kbd> then press <kbd>Tab</kbd> (or <kbd>Enter</kbd>) to expand the HTML5 boilerplate automatically.</p>
+      </details>
+
+      <details>
+        <summary>6) What are attributes? <span class="tag">Basics</span></summary>
+        <p>Attributes provide extra information about an element via name/value pairs placed in the opening tag.</p>
+        <pre><code>&lt;img src="logo.png" alt="Site logo" width="200"&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>7) Comments in HTML <span class="tag">Basics</span></summary>
+        <pre><code>&lt;!-- This is a comment and won't render --&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>8) What are empty elements? <span class="tag">Basics</span></summary>
+        <p>Elements without content (no closing tag): <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- TEXT & FORMATTING -->
+    <section id="text-formatting" class="section">
+      <h2>Text & Formatting</h2>
+
+      <details>
+        <summary>9) What is formatting in HTML? <span class="tag">Text</span></summary>
+        <p>Formatting means using tags to style text for readability (bold, italic, underline, highlight, emphasis, etc.).</p>
+        <pre><code>&lt;strong&gt;important&lt;/strong&gt;, &lt;em&gt;emphasis&lt;/em&gt;, &lt;u&gt;underline&lt;/u&gt;, &lt;mark&gt;highlight&lt;/mark&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>10) <code>&lt;b&gt;</code> vs <code>&lt;strong&gt;</code> and <code>&lt;i&gt;</code> vs <code>&lt;em&gt;</code>? <span class="tag">Semantic</span></summary>
+        <p><code>&lt;b&gt;</code>/<code>&lt;i&gt;</code> are purely visual; <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code> carry semantic meaning (importance/emphasis) and improve accessibility/SEO.</p>
+      </details>
+
+      <details>
+        <summary>11) Headings & paragraph basics <span class="tag">Text</span></summary>
+        <pre><code>&lt;h1&gt;Title&lt;/h1&gt; ... &lt;h6&gt;Smallest&lt;/h6&gt;
+&lt;p&gt;A paragraph of text.&lt;/p&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>12) Line breaks & horizontal rules <span class="tag">Text</span></summary>
+        <p>Use <code>&lt;br&gt;</code> for a line break and <code>&lt;hr&gt;</code> for a thematic break (horizontal rule).</p>
+      </details>
+
+      <details>
+        <summary>13) Semantic HTML (why and when)? <span class="tag">Semantic</span></summary>
+        <p>Use semantic tags to convey meaning: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>. Prefer <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code> over <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code>.</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- LINKS -->
+    <section id="links" class="section">
+      <h2>Links</h2>
+
+      <details>
+        <summary>14) Create hyperlinks (<code>&lt;a&gt;</code>) <span class="tag">Links</span></summary>
+        <pre><code>&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;Visit Example&lt;/a&gt;</code></pre>
+        <p>Mail/phone/deep links:</p>
+        <pre><code>&lt;a href="mailto:you@site.com"&gt;Email&lt;/a&gt;
+&lt;a href="tel:+911234567890"&gt;Call&lt;/a&gt;
+&lt;a href="#section-id"&gt;Jump within page&lt;/a&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>15) Absolute vs Relative URLs <span class="tag">Links</span></summary>
+        <p>
+          <b>Absolute:</b> full path (protocol + domain) → <code>https://site.com/about.html</code><br />
+          <b>Relative:</b> relative to current doc → <code>../images/pic.png</code>
+        </p>
+      </details>
+
+      <details>
+        <summary>16) <code>&lt;link&gt;</code> vs <code>&lt;a&gt;</code> <span class="tag">Links</span></summary>
+        <p><code>&lt;a&gt;</code> creates clickable hyperlinks in the page; <code>&lt;link&gt;</code> connects the document to external resources (CSS, icons) and isn’t visible/clickable.</p>
+        <pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;link rel="icon" href="/favicon.ico"&gt;</code></pre>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- LISTS -->
+    <section id="lists" class="section">
+      <h2>Lists</h2>
+
+      <details>
+        <summary>17) Types of lists <span class="tag">Lists</span></summary>
+        <pre><code>&lt;ul&gt;&lt;li&gt;unordered item&lt;/li&gt;&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;ordered item&lt;/li&gt;&lt;/ol&gt;
+&lt;dl&gt;&lt;dt&gt;Term&lt;/dt&gt;&lt;dd&gt;Definition&lt;/dd&gt;&lt;/dl&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>18) Keep list items “straight” & bullet color <span class="tag">Lists</span></summary>
+        <p>Indent nested lists for readability. Bullets inherit the text color; change bullet color by changing the list item’s color.</p>
+        <pre><code>&lt;ul style="color:crimson"&gt;&lt;li&gt;Red bullet&lt;/li&gt;&lt;/ul&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>19) Separate text sections: <code>&lt;br&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;blockquote&gt;</code> <span class="tag">Lists/Text</span></summary>
+        <p><code>&lt;br&gt;</code> = line break; <code>&lt;p&gt;</code> = paragraph; <code>&lt;blockquote&gt;</code> = long quotation (usually indented).</p>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- TABLES -->
+    <section id="tables" class="section">
+      <h2>Tables</h2>
+
+      <details>
+        <summary>20) Table structure & basic tags <span class="tag">Tables</span></summary>
+        <pre><code>&lt;table&gt;
+  &lt;caption&gt;Users&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Age&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Deepti&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>21) Cell padding vs Cell spacing <span class="tag">Tables</span></summary>
+        <p><b>Cell padding</b> is space between cell border and content (use CSS <code>padding</code>). <b>Cell spacing</b> is space between cells (use CSS <code>border-spacing</code> for <code>table</code>).</p>
+      </details>
+
+      <details>
+        <summary>22) Column & row spans <span class="tag">Tables</span></summary>
+        <pre><code>&lt;td colspan="2"&gt;Across 2 columns&lt;/td&gt;
+&lt;td rowspan="3"&gt;Across 3 rows&lt;/td&gt;</code></pre>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- FORMS -->
+    <section id="forms" class="section">
+      <h2>Forms</h2>
+
+      <details>
+        <summary>23) What is a form? <span class="tag">Forms</span></summary>
+        <p>Forms collect user input and submit it to a server via the <code>action</code> (URL) and <code>method</code> (<code>GET</code>/<code>POST</code>) attributes.</p>
+        <pre><code>&lt;form action="/submit" method="post"&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>24) GET vs POST <span class="tag">Forms</span></summary>
+        <p><b>GET</b> sends data in the URL (bookmarkable, limited size); <b>POST</b> sends data in the request body (better for sensitive/large data).</p>
+      </details>
+
+      <details>
+        <summary>25) New HTML5 <code>&lt;input&gt;</code> types (validation) <span class="tag">Forms</span></summary>
+        <p>Common types: <code>email</code>, <code>url</code>, <code>number</code>, <code>tel</code>, <code>date</code>, <code>time</code>, <code>range</code>, <code>color</code>, <code>search</code>, <code>datetime-local</code>.</p>
+        <pre><code>&lt;input type="email" required&gt;
+&lt;input type="number" min="1" max="10"&gt;
+&lt;input type="range" min="0" max="100"&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>26) <code>required</code> attribute (client-side validation) <span class="tag">Forms</span></summary>
+        <p>Forces the user to fill a field before submission.</p>
+        <pre><code>&lt;input type="text" required&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>27) <code>&lt;datalist&gt;</code> (autocomplete options) <span class="tag">Forms</span></summary>
+        <p>Pairs with an <code>&lt;input list="...&gt;</code> to provide suggestions.</p>
+        <pre><code>&lt;label&gt;Enter your favorite cricket player:&lt;br&gt;
+  &lt;input type="text" list="CktPlayers"&gt;
+  &lt;datalist id="CktPlayers"&gt;
+    &lt;option value="Sachin Tendulkar"&gt;
+    &lt;option value="Brian Lara"&gt;
+    &lt;option value="Rahul Dravid"&gt;
+    &lt;option value="Ricky Ponting"&gt;
+  &lt;/datalist&gt;
+&lt;/label&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>28) <code>&lt;button&gt;</code> vs <code>&lt;input type="submit"&gt;</code> <span class="tag">Forms</span></summary>
+        <p><code>&lt;button&gt;</code> is more flexible (can hold HTML). Default type inside forms can be <code>submit</code>—set <code>type</code> explicitly.</p>
+        <pre><code>&lt;button type="button"&gt;Just a button&lt;/button&gt;
+&lt;button type="submit"&gt;Submit form&lt;/button&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>29) <code>&lt;label&gt;</code> and accessibility <span class="tag">A11y</span></summary>
+        <p>Link labels to inputs via <code>for</code>/<code>id</code> for better accessibility.</p>
+      </details>
+
+      <details>
+        <summary>30) <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>, and grouping fields <span class="tag">Forms</span></summary>
+        <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Shipping Address&lt;/legend&gt;
+  ...
+&lt;/fieldset&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>31) <code>&lt;progress&gt;</code> vs <code>&lt;meter&gt;</code> <span class="tag">Forms</span></summary>
+        <p><b>progress</b> shows task progress (0–1 or 0–100). <b>meter</b> shows a scalar value within a known range (e.g., disk usage).</p>
+        <pre><code>&lt;progress value="60" max="100"&gt;&lt;/progress&gt;
+&lt;meter min="0" max="100" value="30" low="20" high="80" optimum="50"&gt;&lt;/meter&gt;</code></pre>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- MULTIMEDIA -->
+    <section id="media" class="section">
+      <h2>Multimedia</h2>
+
+      <details>
+        <summary>32) Add images <span class="tag">Media</span></summary>
+        <pre><code>&lt;img src="photo.jpg" alt="Descriptive alt text" width="400" height="300"&gt;</code></pre>
+        <p class="note">Always provide meaningful <code>alt</code> for accessibility.</p>
+      </details>
+
+      <details>
+        <summary>33) Audio & supported formats <span class="tag">Media</span></summary>
+        <p>HTML5 audio commonly supports MP3, WAV, Ogg (browser support varies).</p>
+        <pre><code>&lt;audio controls&gt;
+  &lt;source src="sound.mp3" type="audio/mpeg"&gt;
+  &lt;source src="sound.ogg" type="audio/ogg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>34) Video & supported formats <span class="tag">Media</span></summary>
+        <p>HTML5 video commonly supports MP4 (H.264), WebM, Ogg Theora (browser support varies).</p>
+        <pre><code>&lt;video controls width="400"&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+  &lt;source src="movie.webm" type="video/webm"&gt;
+  Your browser does not support the video tag.
+&lt;/video&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>35) <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> <span class="tag">Semantic</span></summary>
+        <pre><code>&lt;figure&gt;
+  &lt;img src="taj.jpg" alt="Taj Mahal"&gt;
+  &lt;figcaption&gt;Fig 1. Front view of the Taj Mahal&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- IFRAME & MARQUEE -->
+    <section id="iframe" class="section">
+      <h2>Iframe &amp; Marquee</h2>
+
+      <details>
+        <summary>36) Nested webpage (iframe) <span class="tag">Embedding</span></summary>
+        <p><code>&lt;iframe&gt;</code> embeds another page inside yours.</p>
+        <pre><code>&lt;iframe src="https://www.example.com" width="400" height="300" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>37) What is an image map? <span class="tag">Embedding</span></summary>
+        <p>Clickable areas within one image using <code>&lt;map&gt;</code> + <code>&lt;area&gt;</code>.</p>
+        <pre><code>&lt;img src="planets.jpg" usemap="#space" alt="Planets"&gt;
+&lt;map name="space"&gt;
+  &lt;area shape="circle" coords="90,90,60" href="mercury.html" alt="Mercury"&gt;
+  &lt;area shape="rect" coords="200,50,280,140" href="venus.html" alt="Venus"&gt;
+&lt;/map&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>38) What is a marquee? (and why avoid it) <span class="tag">Legacy</span></summary>
+        <p><code>&lt;marquee&gt;</code> scrolls text/images but is obsolete/non-standard. Prefer CSS animations.</p>
+        <pre><code>&lt;!-- Legacy (avoid) --&gt;
+&lt;marquee&gt;Scrolling text&lt;/marquee&gt;</code></pre>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- SEMANTIC & LAYOUT -->
+    <section id="semantic" class="section">
+      <h2>Semantic &amp; Layout</h2>
+
+      <details>
+        <summary>39) Common semantic layout tags <span class="tag">Semantic</span></summary>
+        <p><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</p>
+      </details>
+
+      <details>
+        <summary>40) <code>&lt;div&gt;</code> vs <code>&lt;span&gt;</code> <span class="tag">Layout</span></summary>
+        <p><code>&lt;div&gt;</code> is block-level (layout group). <code>&lt;span&gt;</code> is inline (text-level styling).</p>
+      </details>
+
+      <details>
+        <summary>41) Block-level vs inline elements <span class="tag">Layout</span></summary>
+        <p>Block starts on a new line and expands full width; inline flows within text and only takes needed width.</p>
+        <pre><code>&lt;div&gt;block&lt;/div&gt;
+&lt;span&gt;inline&lt;/span&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>42) Convert inline to block (CSS) <span class="tag">Layout</span></summary>
+        <pre><code>.inline-turned-block{ display:block; }</code></pre>
+      </details>
+
+      <details>
+        <summary>43) <code>id</code> vs <code>class</code> <span class="tag">Selectors</span></summary>
+        <p><code>id</code> is unique per page; <code>class</code> can be reused on multiple elements.</p>
+      </details>
+
+      <details>
+        <summary>44) Scripts: put in <code>&lt;head&gt;</code> or end of <code>&lt;body&gt;</code>? <span class="tag">Performance</span></summary>
+        <p>Libraries or event handlers can go in <code>&lt;head&gt;</code> (with <code>defer</code>). Scripts that write to the page should go at the end of <code>&lt;body&gt;</code> to avoid blocking render.</p>
+        <pre><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- CANVAS & SVG -->
+    <section id="graphics" class="section">
+      <h2>Canvas &amp; SVG</h2>
+
+      <details>
+        <summary>45) What is the <code>&lt;canvas&gt;</code> element? <span class="tag">Graphics</span></summary>
+        <p>A drawable region controlled by JavaScript for dynamic 2D graphics (paths, shapes, text, images).</p>
+        <pre><code>&lt;canvas id="c" width="300" height="100" style="border:2px solid"&gt;
+  Your browser does not support canvas.
+&lt;/canvas&gt;
+&lt;script&gt;
+  const ctx = document.getElementById('c').getContext('2d');
+  ctx.fillStyle = 'tomato';
+  ctx.fillRect(10, 10, 120, 60);
+&lt;/script&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>46) What is SVG? <span class="tag">Graphics</span></summary>
+        <p>Scalable Vector Graphics: XML-based vector graphics; great for icons, charts, diagrams.</p>
+        <pre><code>&lt;svg width="120" height="120" viewBox="0 0 100 100"&gt;
+  &lt;circle cx="50" cy="50" r="40" stroke="gold" stroke-width="4" fill="red" /&gt;
+&lt;/svg&gt;</code></pre>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- MISC / ENTITIES / URL ENCODING / GEO / META -->
+    <section id="misc" class="section">
+      <h2>Entities, URL Encoding &amp; Misc</h2>
+
+      <details>
+        <summary>47) What are HTML entities? <span class="tag">Entities</span></summary>
+        <p>Used to display reserved characters or symbols not on the keyboard.</p>
+        <pre><code>&amp;lt; = &lt; , &amp;gt; = &gt; , &amp;amp; = &amp; , &amp;quot; = " , &amp;nbsp; = non-breaking space</code></pre>
+      </details>
+
+      <details>
+        <summary>48) Why is a URL encoded in HTML? <span class="tag">URLs</span></summary>
+        <p>URLs travel using ASCII. Non-ASCII characters are percent-encoded (e.g., a space → <code>%20</code>).</p>
+      </details>
+
+      <details>
+        <summary>49) Geolocation API (HTML5) <span class="tag">APIs</span></summary>
+        <p>Gets the user’s location (with permission). Most modern browsers support it.</p>
+        <pre><code>&lt;script&gt;
+navigator.geolocation.getCurrentPosition(pos =&gt; {
+  console.log(pos.coords.latitude, pos.coords.longitude);
+});
+&lt;/script&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>50) Favicon & meta tags <span class="tag">Head</span></summary>
+        <pre><code>&lt;link rel="icon" href="/favicon.ico"&gt;
+&lt;meta name="description" content="Page description"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>51) Lazy loading images & iframes <span class="tag">Performance</span></summary>
+        <pre><code>&lt;img src="big.jpg" alt="..." loading="lazy"&gt;
+&lt;iframe src="embed.html" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>52) Open Graph / Twitter cards (better sharing) <span class="tag">SEO</span></summary>
+        <pre><code>&lt;meta property="og:title" content="My Page"&gt;
+&lt;meta property="og:image" content="https://example.com/cover.jpg"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>53) Language & direction <span class="tag">i18n</span></summary>
+        <pre><code>&lt;html lang="en"&gt; ... &lt;/html&gt;
+&lt;p dir="rtl"&gt;Arabic/Hebrew snippet&lt;/p&gt;</code></pre>
+      </details>
+
+      <details>
+        <summary>54) Accessibility: alt, labels, landmarks <span class="tag">A11y</span></summary>
+        <ul>
+          <li>Use <code>alt</code> on images; use <code>aria-label</code>/<code>aria-labelledby</code> where appropriate.</li>
+          <li>Use semantic landmarks (<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, etc.).</li>
+          <li>Ensure keyboard focus and contrast are good.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>55) Inline vs internal vs external CSS <span class="tag">CSS</span></summary>
+        <p><b>Inline</b> (quick, not reusable), <b>internal</b> (in <code>&lt;style&gt;</code>), <b>external</b> (separate .css – best for reuse & caching).</p>
+      </details>
+
+      <details>
+        <summary>56) Defer vs async script loading <span class="tag">Performance</span></summary>
+        <p><b>defer</b> downloads in parallel, executes after HTML parse (in order). <b>async</b> downloads in parallel, executes asap (order not guaranteed).</p>
+        <pre><code>&lt;script src="lib.js" defer&gt;&lt;/script&gt;
+&lt;script src="analytics.js" async&gt;&lt;/script&gt;</code></pre>
+      </details>
+    </section>
+
+    <div class="hr"></div>
+
+    <!-- BEST PRACTICES -->
+    <section id="best" class="section">
+      <h2>Best Practices</h2>
+
+      <details>
+        <summary>57) Organizing HTML files in a project <span class="tag">Project</span></summary>
+        <pre><code>project/
+├─ index.html
+├─ pages/
+│  └─ about.html
+├─ assets/
+│  ├─ images/
+│  ├─ css/
+│  └─ js/
+└─ README.md</code></pre>
+      </details>
+
+      <details>
+        <summary>58) When HTML5 won’t “work” without <code>&lt;!DOCTYPE html&gt;</code> <span class="tag">Basics</span></summary>
+        <p>Without the doctype, browsers may switch to quirks mode and some HTML5/CSS features may behave unexpectedly.</p>
+      </details>
+
+      <details>
+        <summary>59) Security tips for iframes & links <span class="tag">Security</span></summary>
+        <ul>
+          <li>Use <code>rel="noopener noreferrer"</code> for <code>target="_blank"</code> links.</li>
+          <li>Sandbox untrusted iframes: <code>&lt;iframe sandbox src="..."&gt;</code></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>60) Validate your HTML <span class="tag">Quality</span></summary>
+        <p>Use the W3C HTML validator to catch common mistakes (unclosed tags, invalid attributes, nesting errors).</p>
+      </details>
+    </section>
+
+    <a href="#" class="top" aria-label="Back to top">↑</a>
+  </body>
+</html>
